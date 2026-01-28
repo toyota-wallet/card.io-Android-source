@@ -78,8 +78,8 @@ LOCAL_SRC_FILES :=
 endif
 
 # Note: setting -mfloat-abi=hard will generate libs that cannot be linked with built in Android ones. So don't.
-LOCAL_CPPFLAGS := -DANDROID_HAS_NEON=0 -mfpu=vfpv3-d16
-LOCAL_ARM_NEON := false
+LOCAL_CPPFLAGS += -DANDROID_HAS_NEON=1
+LOCAL_ARM_NEON := true
 
 include $(BUILD_SHARED_LIBRARY)
 

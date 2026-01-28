@@ -66,6 +66,7 @@ do
 
 	cmake -C "$WD/CMakeCache.android.initial.cmake" -DANDROID_ABI="$ARCH" \
 	  -DANDROID_NATIVE_API_LEVEL="16" -DCMAKE_TOOLCHAIN_FILE="$WD/$ANDROID_CMAKE_FILE" \
+	  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384" \
 	  $CV_SRC || exit -1
 
 	# we could specify which libs to make in the cmake args, or we could just build them manually.

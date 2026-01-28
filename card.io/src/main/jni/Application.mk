@@ -2,8 +2,8 @@
 #
 # See the file "LICENSE.md" for the full license governing this code.
 
-APP_STL := gnustl_static
-APP_PLATFORM := android-16
+APP_STL := c++_static
+APP_PLATFORM := android-26
 
 NDK_TOOLCHAIN_VERSION := clang
 
@@ -25,3 +25,9 @@ APP_CFLAGS += -O3
 #APP_CFLAGS += -Wno-psabi
 
 APP_CPPFLAGS += -DANDROID_DMZ=1
+
+# Support 16KB page size
+# For NDK r27+
+APP_SUPPORT_FLEXIBLE_PAGE_SIZES := true
+# For NDK r26 and older (required because this project uses gnustl which implies an older NDK)
+APP_LDFLAGS += -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
