@@ -1,16 +1,22 @@
 buildscript {
     repositories {
         jcenter()
+        mavenCentral()
+        google()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:2.3.0'
-        classpath "io.codearte.gradle.nexus:gradle-nexus-staging-plugin:0.5.3"
+        classpath 'com.android.tools.build:gradle:8.7.3'
     }
 }
 
 task assemble {}
 
 ext {
-    sdkVersion = 25
-    buildToolsVersion = '25.0.2'
+    sdkVersion = 26
+    buildToolsVersion = '35.0.0'
+    ndkVersion = '28.0.12433566'
+}
+
+repositories {
+    google()
 }
